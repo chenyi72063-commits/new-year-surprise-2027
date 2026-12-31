@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8efd9">
+<title>2027 新年惊喜｜帮个忙，拽一下这只猫</title>
+<meta name="description" content="撕开 2026 的最后一页，解锁你的 2027 新年惊喜。">
+<meta property="og:image" content="https://chenyi72063-commits.github.io/new-year-surprise-2027/cover-print.jpg?v=7">
+<link rel="icon" href="cover-print.jpg?v=7">
+<style>
+:root{--paper:#f8efd9;--ink:#191815;--red:#f33922;--gold:#ffb920}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{position:fixed;inset:0;margin:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#352d26 0%,#1d1916 100%);color:var(--ink);font:16px "PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+main{position:relative;width:min(100%,66vh);height:100%;overflow:hidden;box-shadow:0 24px 68px #05040299,0 0 0 1px #f8efd924;background:var(--paper);touch-action:none}
+@media(min-width:520px){main{height:min(96dvh,920px);border-radius:6px}}
+canvas{width:100%;height:100%;display:block;cursor:grab}
+canvas:active{cursor:grabbing}
+button{border:0;cursor:pointer;color:inherit;font:inherit;touch-action:manipulation;background:none}
+button:focus-visible,canvas:focus-visible,input:focus-visible{outline:3px solid #3169cb;outline-offset:-3px}
+#sound{position:absolute;top:3.38%;right:8.4%;width:44px;height:44px;padding:0;transform:translate(50%,-50%);display:grid;place-items:center;border-radius:50%;transition:background .2s,transform .18s}
+#sound:hover{background:#19181512}
+#sound:active{transform:translate(50%,-50%) scale(.92)}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.2}
+#sound:not(.off) .mute,#sound.off .wave{display:none}
+nav{position:absolute;left:0;right:0;bottom:max(2.6%,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:3.4%;transition:.35s cubic-bezier(.22,1,.36,1);opacity:0;visibility:hidden;transform:translateY(8px)}
+nav.visible{visibility:visible;opacity:1;transform:none}
+nav button,dialog button{font-size:15px;font-weight:800;min-height:43px;border:2px solid var(--ink);border-radius:4px;display:inline-flex;align-items:center;justify-content:center;gap:7px;letter-spacing:.05em;padding:9px 15px;line-height:1.25;background:var(--paper);box-shadow:2px 3px 0 var(--ink);transition:transform .14s ease,box-shadow .14s ease,background .18s ease}
+nav button{min-width:32%;transform:rotate(-.8deg)}
+nav svg{width:17px;height:17px}
+nav button:last-child,dialog button.primary{background:var(--ink);color:var(--paper);box-shadow:2px 3px 0 #19181566}
+nav button:last-child{transform:rotate(.8deg);min-width:36%}
+nav button:hover,dialog button:hover{transform:translateY(-1.5px);box-shadow:3px 4px 0 var(--ink)}
+nav button:active,dialog button:active{transform:translate(1px,2px);box-shadow:0 0 0 var(--ink)}
+dialog{width:min(92vw,380px);max-height:91dvh;overflow:auto;border-radius:6px;background:var(--paper);box-shadow:6px 8px 0 var(--ink),0 20px 50px #00000055;border:2px solid var(--ink);padding:24px 22px 22px;text-align:center;color:var(--ink)}
+dialog::backdrop{background:#120e0ba8;backdrop-filter:blur(3px)}
+dialog h2{font-weight:900;font-size:24px;letter-spacing:.08em;margin:0 0 15px;padding:0 0 14px;border-bottom:1.5px dashed #19181572}
+dialog h2::before{content:'✳';font-size:21px;margin-right:9px;color:var(--red)}
+dialog p{font-size:14px;line-height:1.65;margin:8px 0 14px;color:#3a342c}
+dialog label{display:block;font-weight:700;font-size:15px;margin:4px 0 12px}
+dialog input{width:100%;padding:11px 13px;font:inherit;border:1.5px solid var(--ink);background:#fffdf4;display:block;margin:7px auto;color:var(--ink);border-radius:4px;user-select:text;-webkit-user-select:text;transition:border-color .18s,box-shadow .18s}
+dialog input:focus{border-color:var(--red);box-shadow:0 0 0 3px #f3392222;outline:none}
+dialog input::placeholder{color:#8a8072}
+dialog button{margin:4px 3px;font-size:14px;padding:9px 13px}
+dialog button[hidden],dialog:not([open]),dialog img:not([src]),#note:empty{display:none}
+#close{position:absolute;top:8px;right:6px;font-size:25px;padding:4px 11px;border:none;background:none;box-shadow:none}
+#close:hover,#close:active{transform:scale(1.08);box-shadow:none}
+dialog img{display:block;max-width:100%;max-height:49dvh;margin:0 auto;border-radius:3px;border:1.5px solid #a3917466;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+#note{font-weight:700;color:var(--red)}
+@media(max-height:690px){nav{bottom:max(1.3%,env(safe-area-inset-bottom))}nav button{min-height:36px;padding:7px 11px}}
+@media(max-width:355px){dialog{padding:18px 12px}dialog button{padding:7px 9px}}
+
+#snap[hidden]{display:none}
+nav.haspic{gap:2.4%}
+nav.haspic button{min-width:0;padding:9px 11px;gap:5px}
+nav.haspic #snap{background:var(--paper);color:var(--ink);animation:stamp .33s ease-out}
+@keyframes stamp{from{transform:translateY(15px) rotate(12deg) scale(.65)}to{transform:translateY(0) rotate(-1.5deg) scale(1)}}
+#memory{padding:18px 16px;max-width:368px}
+#memory img{max-height:65dvh;box-shadow:0 6px 18px #33170f38}
+#memory p{margin:11px auto 7px}
+#memory a{display:inline-flex;align-items:center;justify-content:center;min-height:43px;font-size:14px;font-weight:800;margin:4px 8px 4px 0;padding:8px 16px;text-decoration:none;background:var(--ink);color:var(--paper);border:2px solid var(--ink);border-radius:4px;box-shadow:2px 3px 0 #19181566;transition:transform .14s ease,box-shadow .14s ease}
+#memory a:active{transform:translate(1px,2px);box-shadow:0 0 0 var(--ink)}
+@media(max-width:360px){nav.haspic button{padding:7px 9px;font-size:14px}nav.haspic svg{width:14px}}
+@media(max-height:690px){nav.haspic button{padding:6px 9px}}
+</style>
+</head>
+<body>
+<main>
+<canvas tabindex="0" role="button" aria-label="下拉小猫或轻点，撕开 2026 开启 2027 新年惊喜"></canvas>
+<button id="sound" aria-label="关闭声音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="wave" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="mute" d="M16 9l6 6m0-6-6 6"/></svg></button>
+<nav><button id="replay"><svg viewBox="0 0 24 24"><path d="M4 11a8.5 8.5 0 1 1 1 6M3 4v7h7"/></svg>再撕一次</button>
+<button id="snap" aria-label="保存三猫合照" hidden><svg viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></svg>合照</button><button id="share"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM4 6l8 7 8-7"/></svg>写给朋友</button></nav>
+<dialog id="letter" aria-label="写给朋友">
+<button id="close" aria-label="关闭">×</button><h2>藏一句祝福</h2>
+<div id="form"><label for="one">等朋友撕开日历，就能读到你的话。</label>
+<input aria-label="祝福第一行" id="one" maxlength="14" placeholder="第一行，最多 14 个字">
+<input aria-label="祝福第二行" id="two" maxlength="14" placeholder="第二行，最多 14 个字">
+<p>留空就随机抽一句。<br>收到链接或海报的人都能看到留言。</p></div>
+<img alt="长按保存邀请海报"><p id="note" role="status"></p>
+<button id="card">生成海报</button> <button id="copy" class="primary">复制链接</button> <button class="primary" id="native">分享</button></dialog>
+<dialog id="memory" aria-label="三猫合照">
+<img id="portrait" alt="三只猫的新年合照，长按保存">
+<p>长按图片，保存这张合照</p>
+<a id="savepic" download="2027-新年合照.jpg">下载合照</a><button id="done">收好啦</button>
+</dialog>
+</main>
+<audio src="swing.mp3" preload="auto" playsinline></audio>
+<script src="qrcode.js"></script><script src="print.js?v=7"></script>
+</body></html>
